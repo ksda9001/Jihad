@@ -13,6 +13,21 @@ A lightweight video discovery and playback interface with server-side proxy supp
   <img src="https://github.com/user-attachments/assets/df485345-e83b-4564-adf7-0680be92d3c7" alt="StarTV project screenshot" width="600">
 </details>
 
+## First local preview
+
+In an isolated development directory:
+
+```bash
+git clone https://github.com/ksda9001/Jihad.git
+cd Jihad
+npm ci
+npm run dev
+```
+
+Use the included lockfile with `npm ci`. Open the local URL shown in the server log; expect the discovery homepage rather than a static-only proxy error. Inspect navigation, settings, and player controls before making any third-party media request. Test playback only after you have an explicitly authorized test media source. If a page fails, check whether the Node process is listening and the port, route prefix and local configuration agree. Do not disable safeguards or use an unauthorized source to work around proxy failures.
+
+Keep local passwords, real media credentials and user information out of Git.
+
 ## Features and layout
 
 - Multi-source discovery and playback interface, with support for compatible Apple CMS V10 API formats for legally accessible sources.
@@ -67,3 +82,4 @@ Avoid Pull Bot automation that creates repeated ineffective pull requests. Revie
 The project implements media discovery, playback and proxy functionality; it does not provide media licenses or guarantees of availability. Only use sources you operate or have explicit authorization to access, and do not bypass access controls, copyright restrictions or applicable law. The original project states that it does not store, upload or distribute films itself; third-party media rights remain with their owners. No real media request, playback or deployment was performed during this documentation review.
 
 [Apache-2.0](LICENSE), retaining LibreTV and original contributor attribution.
+

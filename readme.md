@@ -58,6 +58,21 @@ npm run dev
 | F | 全屏切换 |
 | Esc | 退出全屏 |
 
+## 第一次本地预览
+
+以自己的独立开发目录为例：
+
+```bash
+git clone https://github.com/ksda9001/Jihad.git
+cd Jihad
+npm ci
+npm run dev
+```
+
+仓库含 lockfile，因此优先使用 `npm ci`。打开服务日志给出的本地 URL，预期看到检索主页而非纯静态代理错误。先在没有第三方媒体请求的情况下核对导航、设置及播放器界面；仅在拥有授权的测试媒体接口就绪后再验证播放。若访问失败，确认 Node 服务已监听、端口未占用，以及路由前缀和本地环境配置一致。请勿关闭安全限制或改用未获授权来源来解决代理错误。
+
+开发时只使用本地占位配置，不把访问口令、实际媒体凭据或用户信息提交到 Git。
+
 ## 上游同步
 
 请勿使用反复提交无效 PR 的 Pull Bot。优先审查仓库的 [.github/workflows/sync.yml](.github/workflows/sync.yml) 自动同步方案，或使用 GitHub 官方 [Sync fork](https://docs.github.com/cn/github/collaborating-with-issues-and-pull-requests/syncing-a-fork)。避免覆盖本仓库已修改的代码。当前工作流含上游专属条件，不保证所有自动构建及镜像发布功能在本 fork 运行。
@@ -67,3 +82,4 @@ npm run dev
 项目实现播放器、检索接口和代理功能，不提供内容版权或服务可用性的保证。仅连接自己运营或明确获得授权的媒体来源，不得借本项目绕过服务访问控制、版权限制或当地法律。原项目声明不自行存储、上传和分发影片；第三方来源内容的版权归相应权利人。当前未执行实际播放、部署或外部来源请求。
 
 [Apache-2.0](LICENSE)，保留 LibreTV 与原作者的贡献。
+
