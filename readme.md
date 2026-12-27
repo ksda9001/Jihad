@@ -1,117 +1,69 @@
-# 星空影城 - 免费在线视频搜索与观看平台
+# 星空影城 · StarTV
+
+[English](README.en.md)
 
 <div align="center">
-  <img src="./static/image/mainLogo.png" alt="星空影城 Logo" width="120">
-  <br>
-  <p><em> A Norns Interactive Project. </em></p>
-  <p><strong>免费影视大全</strong></p>
+  <img src="static/image/mainLogo.png" alt="星空影城 Logo" width="120">
+  <p><em>A Norns Interactive Project.</em></p>
 </div>
 
-## 📺 项目简介
+轻量级前端视频检索与播放界面，配合服务端代理读取用户有权访问的视频来源。项目基于 [LibreSpark/LibreTV](https://github.com/LibreSpark/LibreTV) 重构；`package.json` 的名称为 starTV，版本为 1.1.0，保留作者 bestZwei 的原始声明。
 
-星空影城 是一个轻量级、免费的在线视频搜索与观看平台，提供来自多个视频源的内容搜索与播放服务。无需注册，即开即用，支持多种设备访问。项目结合了前端技术和后端代理功能，可部署在支持服务端功能的各类网站托管服务上。
-
-本项目基于 [LibreSpark/LibreTV](https://github.com/LibreSpark/LibreTV) 进行重构与增强。
-
-<details>
-  <summary>点击查看项目截图</summary>
-  <img src="https://github.com/user-attachments/assets/df485345-e83b-4564-adf7-0680be92d3c7" alt="项目截图" style="max-width:600px">
+<details><summary>项目截图（原 README）</summary>
+  <img src="https://github.com/user-attachments/assets/df485345-e83b-4564-adf7-0680be92d3c7" alt="星空影城项目截图" width="600">
 </details>
 
-## 🚀 快速部署
+## 功能与结构
 
-选择以下任一平台，点击一键部署按钮，即可快速创建自己的 星空影城 实例：
+- 多来源检索与播放界面，允许配置标准苹果 CMS V10 格式的兼容 API（仅限合法、有权访问的来源）。
+- HTML5、CSS、JavaScript、Tailwind CSS、DPlayer、HLS.js；通过 localStorage 保存客户端设置。
+- Node.js / Express 和不同托管平台的 Serverless Functions 为代理功能提供入口。
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FLibreSpark%2F星空影城) [![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/ksda9001/Jihad) 
+| 路径 | 用途 |
+| --- | --- |
+| [html/](html/) | 首页、播放器及相关页面 |
+| [static/js/](static/js/) | 检索界面、播放器与设置 |
+| [server.mjs](server.mjs) | Node.js 服务入口 |
+| [api/](api/)、[functions/](functions/)、[netlify/](netlify/) | 不同平台的函数实现 |
+| [docs/](docs/) | 历史部署与项目结构说明 |
+| [package.json](package.json) | 当前 Node.js 依赖与启动命令 |
 
-[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/ksda9001/Jihad) 
+## 本地开发
 
-## ⚠️ 请勿使用 Pull Bot 自动同步
-
-Pull Bot 会反复触发无效的 PR 和垃圾邮件，严重干扰项目维护。作者可能会直接拉黑所有 Pull Bot 自动发起的同步请求的仓库所有者。
-
-**推荐做法：**
-
-建议在 fork 的仓库中启用本仓库自带的 GitHub Actions 自动同步功能（见 `.github/workflows/sync.yml`）。 
-
-如需手动同步主仓库更新，也可以使用 GitHub 官方的 [Sync fork](https://docs.github.com/cn/github/collaborating-with-issues-and-pull-requests/syncing-a-fork) 功能。
-
-
-## 📋 详细部署指南
-
-### Cloudflare Pages
-
-1. Fork 或克隆本仓库到您的 GitHub 账户
-2. 登录 [Cloudflare Dashboard](https://dash.cloudflare.com/)，进入 Pages 服务
-3. 点击"创建项目"，连接您的 GitHub 仓库
-4. 使用以下设置：
-   - 构建命令：留空（无需构建）
-   - 输出目录：留空（默认为根目录）
-5. 点击"保存并部署"
-6. 可选：在"设置" > "环境变量"中配置密码保护
-
-### Vercel
-
-1. Fork 或克隆本仓库到您的 GitHub/GitLab 账户
-2. 登录 [Vercel](https://vercel.com/)，点击"New Project"
-3. 导入您的仓库，使用默认设置
-4. 点击"Deploy"
-5. 可选：在"Settings" > "Environment Variables"中配置密码保护
-
-### 本地开发环境
-
-项目包含后端代理功能，需要支持服务器端功能的环境：
+1. 安装兼容当前 Node.js 依赖的环境。若需配置，先参考 [.env.example](.env.example) 并将实际密码、凭据留在本地。
+2. 安装依赖并启动开发服务：
 
 ```bash
-# 首先，通过复制示例来设置 .env 文件（可选）
-cp .env.example .env
-
-# 安装依赖
 npm install
-
-# 启动开发服务器
 npm run dev
 ```
 
-访问 `http://localhost:8899` 即可使用（端口可在.env文件中通过PORT变量修改）。
+原文档记录的本地地址为 `http://localhost:8899`，端口可由 `PORT` 配置；实际以服务日志为准。生产入口见 `npm start`。普通静态服务器不支持需要后端的代理功能。
 
-> ⚠️ 注意：使用简单静态服务器（如 `python -m http.server` 或 `npx http-server`）时，视频代理功能将不可用，视频无法正常播放。完整功能测试请使用 Node.js 开发服务器。
+## 部署说明
 
-## 🔧 自定义配置
+- **Cloudflare Pages：** 原说明基于 Git 仓库导入，不需编译、输出目录为根目录；函数代码位于 [functions/](functions/)。
+- **Vercel / Netlify：** 仓库包含 [vercel.json](vercel.json)、[netlify.toml](netlify.toml)，导入自己的仓库并核对配置及环境变量。
+- **Docker：** 参考 [Dockerfile](Dockerfile) 与仓库现有 [Node](docs/部署到dockerNode启动.md)、[Bun](docs/部署到dockerBun启动.md) 文档。外部来源、代理、平台配置和当前构建没有重新验证。
+- 现有托管平台入口：[Cloudflare](https://dash.cloudflare.com/)、[Vercel](https://vercel.com/)、[Netlify](https://app.netlify.com/)、[Render](https://render.com/)。密码保护仅在正确配置并核对具体实现后才能依赖。
 
-### API兼容性
+### 播放器快捷键（原项目说明）
 
-星空影城 支持标准的苹果 CMS V10 API 格式。添加自定义 API 时需遵循以下格式：
-- 搜索接口: `https://example.com/api.php/provide/vod/?ac=videolist&wd=关键词`
-- 详情接口: `https://example.com/api.php/provide/vod/?ac=detail&ids=视频ID`
+| 按键 | 功能 |
+| --- | --- |
+| Space | 播放 / 暂停 |
+| ← / → | 快退 / 快进 |
+| ↑ / ↓ | 音量调整 |
+| M | 静音切换 |
+| F | 全屏切换 |
+| Esc | 退出全屏 |
 
-**添加 CMS 源**:
-1. 在设置面板中选择"自定义接口"
-2. 接口地址: `https://example.com/api.php/provide/vod`
+## 上游同步
 
-## ⌨️ 键盘快捷键
+请勿使用反复提交无效 PR 的 Pull Bot。优先审查仓库的 [.github/workflows/sync.yml](.github/workflows/sync.yml) 自动同步方案，或使用 GitHub 官方 [Sync fork](https://docs.github.com/cn/github/collaborating-with-issues-and-pull-requests/syncing-a-fork)。避免覆盖本仓库已修改的代码。当前工作流含上游专属条件，不保证所有自动构建及镜像发布功能在本 fork 运行。
 
-播放器支持以下键盘快捷键：
+## 状态、权利与许可
 
-- **空格键**: 播放/暂停
-- **左右箭头**: 快退/快进
-- **上下箭头**: 音量增加/减小
-- **M 键**: 静音/取消静音
-- **F 键**: 全屏/退出全屏
-- **Esc 键**: 退出全屏
+项目实现播放器、检索接口和代理功能，不提供内容版权或服务可用性的保证。仅连接自己运营或明确获得授权的媒体来源，不得借本项目绕过服务访问控制、版权限制或当地法律。原项目声明不自行存储、上传和分发影片；第三方来源内容的版权归相应权利人。当前未执行实际播放、部署或外部来源请求。
 
-## 🛠️ 技术栈
-
-- HTML5 + CSS3 + JavaScript (ES6+)
-- Tailwind CSS
-- HLS.js 用于 HLS 流处理
-- DPlayer 视频播放器核心
-- Cloudflare/Vercel/Netlify Serverless Functions
-- 服务端 HLS 代理和处理技术
-- localStorage 本地存储
-
-## ⚠️ 免责声明
-
-星空影城 仅作为视频搜索工具，不存储、上传或分发任何视频内容。所有视频均来自第三方 API 接口提供的搜索结果。如有侵权内容，请联系相应的内容提供方。
-
-本项目开发者不对使用本项目产生的任何后果负责。使用本项目时，您必须遵守当地的法律法规。
+[Apache-2.0](LICENSE)，保留 LibreTV 与原作者的贡献。
